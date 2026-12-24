@@ -1,0 +1,3 @@
+ALTER TABLE "candidate" ADD COLUMN "firstName" text DEFAULT '' NOT NULL;--> statement-breakpoint
+ALTER TABLE "candidate" ADD COLUMN "lastName" text DEFAULT '' NOT NULL;--> statement-breakpoint
+UPDATE "candidate" SET "firstName" = split_part(btrim("fullName"), ' ', 1), "lastName" = CASE WHEN position(' ' IN btrim("fullName")) > 0 THEN btrim(substr(btrim("fullName"), position(' ' IN btrim("fullName")) + 1)) ELSE '' END;

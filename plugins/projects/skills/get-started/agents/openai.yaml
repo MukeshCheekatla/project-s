@@ -1,0 +1,11 @@
+interface:
+  display_name: "Get started"
+  short_description: "Set up your Project S company workspace from chat."
+  default_prompt: "Set up my Project S workspace and add the first consultant."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "projects"
+      description: "Create clients, requirements and consultant records"
+      transport: "streamable_http"
+      url: "https://example.com/mcp"

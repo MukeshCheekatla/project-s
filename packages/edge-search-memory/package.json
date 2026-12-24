@@ -1,0 +1,45 @@
+{
+  "name": "@edge-search/memory",
+  "version": "0.4.0",
+  "description": "In-memory edge-search backend with versioned gzip snapshots in R2: BM25, typo tolerance, prefix search, filters, facets.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "search",
+    "full-text",
+    "cloudflare",
+    "workers",
+    "d1",
+    "durable-objects",
+    "fts5",
+    "bm25"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/renruyi/edge-search.git",
+    "directory": "packages/backend-memory"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@edge-search/core": "^0.4.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist"
+  }
+}

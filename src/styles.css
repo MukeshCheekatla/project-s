@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Theme is a class on <html>, applied before first paint by the root script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.20 0.015 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.015 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.015 260);
+  --primary: oklch(0.20 0.015 260);
+  --primary-foreground: oklch(0.985 0.002 260);
+  --secondary: oklch(0.945 0.008 260);
+  --secondary-foreground: oklch(0.20 0.015 260);
+  --muted: oklch(0.955 0.004 260);
+  --muted-foreground: oklch(0.48 0.015 260);
+  --accent: oklch(0.945 0.008 260);
+  --accent-foreground: oklch(0.20 0.015 260);
+  --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.627 0.194 149.214);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.20 0.015 260);
+  --info: oklch(0.55 0.01 260);
+  --info-foreground: oklch(1 0 0);
+  --border: oklch(0.88 0.008 260);
+  --input: oklch(0.88 0.008 260);
+  --ring: oklch(0.55 0.01 260);
+  --sidebar: oklch(0.97 0.004 260);
+  --sidebar-foreground: oklch(0.35 0.012 260);
+  --sidebar-primary: oklch(0.20 0.015 260);
+  --sidebar-primary-foreground: oklch(0.985 0.002 260);
+  --sidebar-accent: oklch(0.945 0.008 260);
+  --sidebar-accent-foreground: oklch(0.20 0.015 260);
+  --sidebar-border: oklch(0.88 0.008 260);
+  --sidebar-ring: oklch(0.55 0.01 260);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.004 285);
+  --foreground: oklch(0.94 0.003 285);
+  --card: oklch(0.21 0.005 285);
+  --card-foreground: oklch(0.94 0.003 285);
+  --popover: oklch(0.21 0.005 285);
+  --popover-foreground: oklch(0.94 0.003 285);
+  --primary: oklch(0.94 0.003 285);
+  --primary-foreground: oklch(0.20 0.015 260);
+  --secondary: oklch(0.27 0.005 285);
+  --secondary-foreground: oklch(0.94 0.003 285);
+  --muted: oklch(0.27 0.005 285);
+  --muted-foreground: oklch(0.74 0.008 285);
+  --accent: oklch(0.27 0.005 285);
+  --accent-foreground: oklch(0.94 0.003 285);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.16 0.01 260);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.16 0.01 260);
+  --info: oklch(0.62 0.006 285);
+  --info-foreground: oklch(0.16 0.01 260);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.62 0.006 285);
+  --sidebar: oklch(0.19 0.005 285);
+  --sidebar-foreground: oklch(0.94 0.003 285);
+  --sidebar-primary: oklch(0.94 0.003 285);
+  --sidebar-primary-foreground: oklch(0.20 0.015 260);
+  --sidebar-accent: oklch(0.27 0.005 285);
+  --sidebar-accent-foreground: oklch(0.94 0.003 285);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.62 0.006 285);
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+  * {
+    border-color: var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  html:focus-visible,
+  body:focus-visible {
+    outline: none;
+  }
+  /* Native number steppers read as stray up/down arrows in money/count fields. */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-property: opacity, color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Stock sonner class; declared so shadcn lint knows it. */
+@utility toaster {
+  contain: none;
+}

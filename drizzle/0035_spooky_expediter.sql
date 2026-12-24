@@ -1,0 +1,1 @@
+ALTER TABLE "mcpToken" ADD COLUMN "expiresAt" timestamp;

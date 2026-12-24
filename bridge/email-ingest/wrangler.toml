@@ -1,0 +1,8 @@
+name = "project-s-email-ingest"
+main = "src/index.js"
+compatibility_date = "2026-04-01"
+
+# Secrets (wrangler secret put): EMAIL_INGEST_SECRET (same value as the app worker)
+# Vars: APP_ORIGIN (e.g. https://projects.mailchecker.workers.dev)
+[vars]
+APP_ORIGIN = "https://projects.mailchecker.workers.dev"

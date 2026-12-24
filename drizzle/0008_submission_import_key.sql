@@ -1,0 +1,2 @@
+ALTER TABLE "submission" ADD COLUMN "importKey" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "submission_team_import_key_idx" ON "submission" USING btree ("teamId","importKey") WHERE "submission"."importKey" is not null;

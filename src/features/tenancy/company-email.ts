@@ -1,0 +1,54 @@
+/**
+ * BSRs and TRs sign up with their company mailbox. Personal mailboxes are
+ * rejected before an account exists; the domain is the company identity.
+ */
+
+const FREE_EMAIL_DOMAINS = new Set([
+  'gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.co.in', 'ymail.com',
+  'outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'icloud.com', 'me.com',
+  'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'mail.com', 'yandex.com',
+  'zoho.com', 'rediffmail.com', '163.com', 'qq.com',
+])
+
+export function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase()
+}
+
+export function emailDomain(email: string): string {
+  const normalized = normalizeEmail(email)
+  const at = normalized.lastIndexOf('@')
+  if (at <= 0 || at === normalized.length - 1) throw new Error('A valid email is required')
+  return normalized.slice(at + 1)
+}
+
+export function isCompanyEmail(email: string): boolean {
+  try {
+    const domain = emailDomain(email)
+    if (!domain.includes('.')) return false
+    return !FREE_EMAIL_DOMAINS.has(domain)
+  } catch {
+    return false
+  }
+}
+
+/** "acme-consulting.com" -> "Acme Consulting"; safe for a default company name. */
+export function companyNameFromDomain(domain: string): string {
+  const base = domain.split('.').slice(0, -1).join('.') || domain
+  return base
+    .split(/[.-]/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ')
+    .slice(0, 60)
+}
+
+export function assertCompanyEmail(email: string): string {
+  const domain = emailDomain(email)
+  if (FREE_EMAIL_DOMAINS.has(domain)) {
+    throw new Error('Use your company email, not a personal mailbox')
+  }
+  if (!isCompanyEmail(email)) {
+    throw new Error('Use a valid company email address')
+  }
+  return domain
+}

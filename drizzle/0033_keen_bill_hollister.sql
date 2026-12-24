@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "requirement_team_source_unique" ON "requirement" USING btree ("teamId","source") WHERE "requirement"."source" like 'email:%';

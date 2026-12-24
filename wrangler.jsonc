@@ -1,0 +1,74 @@
+{
+  // Project S — Cloudflare Workers deployment.
+  // Built by vite.cloudflare.config.ts (Nitro cloudflare-workers preset).
+  // Runbook: docs/deployment-cloudflare.md — create Hyperdrive + Queue and
+  // set secrets BEFORE the first `pnpm deploy:cf`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "projects",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  // Security headers are NOT set here: this config has no header field
+  // for Worker responses, and _headers covers static assets only.
+  // They come from Nitro routeRules in vite.cloudflare.config.ts
+  // (prod) / vite.config.ts (Node) for Worker responses and from
+  // public/_headers for asset responses — keep them in sync.
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // Live Worker origin (deployed 2026-12-12). BETTER_AUTH_URL and
+    // MCP_PUBLIC_BASE_URL also feed OAuth metadata, trusted origins and MCP
+    // host validation. Replace both when a custom domain is added.
+    "BETTER_AUTH_URL": "https://projects.mailchecker.workers.dev",
+    "MCP_PUBLIC_BASE_URL": "https://projects.mailchecker.workers.dev",
+    "PROJECTS_PUBLIC_EDGE_SEARCH": "0",
+    "EMAIL_FROM": "Project S <no-reply@staffing.fresherflow.in>",
+    "MAIL_PROVIDER": "cloudflare"
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      // Created 2026-12-12: npx wrangler hyperdrive create projects-db --connection-string=<Neon URL>
+      "id": "eff7a5d0528a4d36b6c57639e3f647e2",
+      // Local `wrangler dev` only: points workerd at your local Postgres.
+      // Keep credentials matched to your local DATABASE_URL; never commit a real password here.
+      "localConnectionString": "postgres://postgres:postgres@127.0.0.1:5432/bench_sales_workspace"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "PUBLIC_RATE_LIMITER",
+      "namespace_id": "1101",
+      "simple": { "limit": 60, "period": 60 }
+    },
+    {
+      "name": "MCP_RATE_LIMITER",
+      "namespace_id": "1102",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
+  "triggers": {
+    "crons": ["0 9 * * *"]
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "ALERT_QUEUE",
+        "queue": "projects-alerts"
+      }
+    ]
+  },
+  // Free plan: sends reach verified destination addresses only, from a
+  // routing domain in this account. Local `wrangler dev` simulates sends.
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ]
+}

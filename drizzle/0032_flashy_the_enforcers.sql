@@ -1,0 +1,1 @@
+ALTER TYPE "public"."mcp_role" ADD VALUE 'employer';

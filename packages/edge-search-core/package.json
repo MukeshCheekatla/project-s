@@ -1,0 +1,59 @@
+{
+  "name": "@edge-search/core",
+  "version": "0.4.0",
+  "description": "Search API types, text analysis (incl. CJK), query parsing, filters, facets, highlighting, cursors and merging for edge-search backends.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "search",
+    "full-text",
+    "cloudflare",
+    "workers",
+    "d1",
+    "durable-objects",
+    "fts5",
+    "bm25"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/renruyi/edge-search.git",
+    "directory": "packages/core"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/contract.d.ts",
+      "default": "./dist/testing/contract.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "testing"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "vitest": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "stemmer": "^2.0.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist"
+  }
+}

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Compliant submission"
+  short_description: "Submit only after authorization, rate and conflict checks pass."
+  default_prompt: "Submit this consultant only after confirming authorization and rate."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "projects"
+      description: "Check authorizations and rates, then create submissions"
+      transport: "streamable_http"
+      url: "https://example.com/mcp"

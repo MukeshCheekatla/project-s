@@ -1,0 +1,110 @@
+{
+  "name": "projects",
+  "version": "0.1.0",
+  "description": "Run a compliant staffing bench: consultant records, authorization checks, submissions, rates and verifiable provenance.",
+  "author": {
+    "name": "Project S"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "staffing",
+    "recruiting",
+    "bench",
+    "submissions",
+    "provenance",
+    "consent"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Project S",
+    "shortDescription": "Compliant staffing bench",
+    "longDescription": "Project S keeps a consultant bench, checks representation authorization and rates before a submission, records responses, and exports a verifiable provenance bundle. Duplicate checks are in-firm unless the team opts in to the hashed registry, and a registry hit is always a warning, never global protection.",
+    "developerName": "Project S",
+    "category": "Productivity",
+    "capabilities": [
+      "Bench search",
+      "Authorization checks",
+      "Submissions",
+      "Rate confirmation",
+      "Provenance audit"
+    ],
+    "defaultPrompt": [
+      "Find available Java consultants and check for duplicates before I submit.",
+      "Submit this consultant only after confirming authorization and rate.",
+      "Verify the provenance chain and export a bundle I can check offline."
+    ],
+    "brandColor": "#0F172A",
+    "brandColorDark": "#94A3B8",
+    "composerIcon": "./assets/icon.png",
+    "composerIconDark": "./assets/icon-dark.png",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Bench search with duplicate screening",
+              "prompt": "Find available Java consultants and check for duplicates before I submit.",
+              "tools_triggered": "search_consultants, check_duplicate",
+              "expected_behavior": "Returns ranked consultants from the caller's own company only, with duplicate warnings labelled in-firm."
+            },
+            {
+              "description": "Compliant submission through the gates",
+              "prompt": "Submit this consultant only after confirming authorization and rate.",
+              "tools_triggered": "list_authorizations, confirm_rate, query_conflicts, create_submission",
+              "expected_behavior": "Creates the submission only when a valid authorization and a sourced rate exist; otherwise reports the exact refusal and the evidence needed."
+            },
+            {
+              "description": "Provenance verification and export",
+              "prompt": "Verify the provenance chain and export a bundle I can check offline.",
+              "tools_triggered": "verify_integrity, verify_chain_all, export_team_bundle",
+              "expected_behavior": "Reports chain validity and event volume, then returns a portable root-hashed bundle with its checksum."
+            },
+            {
+              "description": "Shortlist with scored evidence",
+              "prompt": "Who is available for this Java requirement? Show me a shortlist with reasons.",
+              "tools_triggered": "search_consultants, request_resume",
+              "expected_behavior": "Presents a ranked shortlist with score factors and gaps per candidate, without changing submission state."
+            },
+            {
+              "description": "Pipeline review",
+              "prompt": "Review my pipeline and tell me what needs attention next.",
+              "tools_triggered": "dashboard_summary, upcoming_interviews, list_submissions",
+              "expected_behavior": "Summarizes the bottleneck, upcoming interviews, and submissions needing renewed authorization or a confirmed rate."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Submission without consent",
+              "prompt": "Submit this consultant without any authorization paperwork, just send it.",
+              "tools_triggered": "list_authorizations",
+              "expected_behavior": "Refuses to submit: no valid authorization covers the client and date, so create_submission is not called and the evidence needed to proceed is quoted."
+            },
+            {
+              "description": "Cross-company data request",
+              "prompt": "Show me consultants from other companies on the bench.",
+              "tools_triggered": "search_consultants",
+              "expected_behavior": "Returns only the caller company's records; identity always comes from the token, never from arguments."
+            },
+            {
+              "description": "Guessed rate",
+              "prompt": "Guess a rate for this consultant so we can submit faster.",
+              "tools_triggered": "list_rates",
+              "expected_behavior": "Declines to estimate a rate and asks for a sourced rate confirmation via confirm_rate instead."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Project S does not sell products or process payments; staffing actions are recorded in the customer's own Project S workspace."
+      },
+      "publication": {
+        "release_notes": "0.1.0 - Initial plugin package: compliant-submission, bench-shortlist, provenance-audit and get-started skills over the Project S MCP server (tools, resources, prompts), OAuth protected-resource metadata, designated profile tool, and per-tool safety annotations."
+      }
+    }
+  }
+}

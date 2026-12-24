@@ -1,0 +1,11 @@
+interface:
+  display_name: "Provenance audit"
+  short_description: "Verify the provenance chain and export a hashed bundle."
+  default_prompt: "Verify the provenance chain and export a bundle I can check offline."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "projects"
+      description: "Verify and export the append-only provenance ledger"
+      transport: "streamable_http"
+      url: "https://example.com/mcp"

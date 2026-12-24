@@ -1,0 +1,3 @@
+CREATE INDEX "candidate_team_avail_updated_idx" ON "candidate" USING btree ("teamId","availability","updatedAt" desc,"id" desc);--> statement-breakpoint
+CREATE INDEX "requirement_team_created_idx" ON "requirement" USING btree ("teamId","createdAt" desc,"id" desc);--> statement-breakpoint
+CREATE INDEX "requirement_public_published_idx" ON "requirement" USING btree ("publishedAt" desc,"id" desc) WHERE "requirement"."isPublic" = true and "requirement"."status" = 'open';

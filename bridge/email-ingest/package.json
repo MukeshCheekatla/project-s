@@ -1,0 +1,9 @@
+{
+  "name": "project-s-email-ingest-bridge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/parse.test.js test/index.test.js"
+  }
+}

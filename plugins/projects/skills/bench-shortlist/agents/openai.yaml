@@ -1,0 +1,11 @@
+interface:
+  display_name: "Bench shortlist"
+  short_description: "Shortlist consultants with duplicate screening and score factors."
+  default_prompt: "Shortlist available consultants for this role and show the evidence."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "projects"
+      description: "Search the Project S bench and screen duplicates"
+      transport: "streamable_http"
+      url: "https://example.com/mcp"
