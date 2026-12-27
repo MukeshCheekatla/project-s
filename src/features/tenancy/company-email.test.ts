@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   assertCompanyEmail,
   companyNameFromDomain,
   emailDomain,
   isCompanyEmail,
+  skipEmailVerification,
 } from './company-email'
 import { assertSignupProductRole, companyIdForDomain, parseSignupProductRole } from './company-signup'
 
@@ -25,6 +26,24 @@ describe('company email gate', () => {
   it('rejects malformed addresses', () => {
     expect(isCompanyEmail('not-an-email')).toBe(false)
     expect(() => assertCompanyEmail('not-an-email')).toThrow()
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('testing mode: skip-email-verification parses only explicit truthy values', () => {
+    for (const value of ['1', 'true', ' TRUE ', 'yes']) {
+      expect(skipEmailVerification(value)).toBe(true)
+    }
+    for (const value of ['', '0', 'false', 'on', 'anything']) {
+      expect(skipEmailVerification(value)).toBe(false)
+    }
+    // No argument reads the environment (unset locally in CI; stubbed here).
+    vi.stubEnv('PROJECTS_SKIP_EMAIL_VERIFICATION', '1')
+    expect(skipEmailVerification()).toBe(true)
+    vi.stubEnv('PROJECTS_SKIP_EMAIL_VERIFICATION', '')
+    expect(skipEmailVerification()).toBe(false)
   })
 
   it('derives a readable company name and a stable company id from the domain', () => {

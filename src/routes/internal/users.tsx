@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router"
 
-import { listUsersFn } from "@/features/internal-ops"
+import { listUsersFn } from "@/features/internal-ops/server"
 
 export const Route = createFileRoute("/internal/users")({
   loader: async () => listUsersFn({ data: {} }),

@@ -38,7 +38,7 @@ import {
   previewConsultantWorkbook as previewConsultantWorkbookSheets,
   suggestMapping,
 } from './import'
-import { normalizeLinkedinUrl, sha256Hex } from '../provenance/identity'
+import { normalizeLinkedinUrl, sha256Hex } from '../provenance'
 import { assertImportProfileWritable } from './import-profile-gate'
 import { clientIpFromHeaders } from '../public-requirements/functions'
 import { getBenchFields } from '@/features/bench/server'

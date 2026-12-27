@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/internal/reports")({
   beforeLoad: async () => {
-    const { ensureOperator } = await import("@/features/owner-console")
+    const { ensureOperator } = await import("@/features/owner-console/server")
     await ensureOperator()
   },
   component: ReportsPage,

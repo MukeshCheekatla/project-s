@@ -1,1 +1,1 @@
-export { assertCompanyEmail, companyNameFromDomain, emailDomain, isCompanyEmail, normalizeEmail } from './company-email'
+export { assertCompanyEmail, companyNameFromDomain, emailDomain, isCompanyEmail, normalizeEmail, skipEmailVerification } from './company-email'

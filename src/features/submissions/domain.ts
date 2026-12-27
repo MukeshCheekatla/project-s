@@ -1,4 +1,4 @@
-import { consentCoversSubmission } from '../authorization/domain'
+import { consentCoversSubmission } from '../authorization'
 import type { SubmissionStatus } from '@/contracts/submission-status'
 
 export type { SubmissionStatus }

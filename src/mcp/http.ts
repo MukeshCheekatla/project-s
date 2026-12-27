@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { pathToFileURL } from 'node:url'
-import { createMcpHandler, hostHeaderValidationResponse } from '@modelcontextprotocol/server'
+import { createMcpHandler, validateHostHeader } from '@modelcontextprotocol/server'
 import type { AuthInfo } from '@modelcontextprotocol/server'
 import { createRateLimiter, handlePublicRequest } from '@/api/public'
 import { clientIpFromHeaders } from '@/lib/rate-limit'
@@ -8,6 +8,7 @@ import { createMcpServer, MCP_SERVER_INFO } from './server'
 import { McpAuthError } from './auth'
 import {
   PLUGIN_DOCS_TEXT,
+  allowedMcpHostnames,
   protectedResourcePayload,
   resolveBearerActor,
   unauthorizedResponse,
@@ -136,13 +137,19 @@ async function handleMcp(
   const url = 'http://' + host + (request.url ?? '/')
 
   // DNS-rebinding guard when a public base URL is configured (see adapter).
+  // Validate the raw Host value: a constructed Request does not reliably
+  // expose a host header in Node, which 403s every call when this is set.
   const publicBase = process.env.MCP_PUBLIC_BASE_URL?.replace(/\/+$/, '')
   if (publicBase) {
-    const rejected = hostHeaderValidationResponse(new Request(url, { method: request.method }), [
-      new URL(publicBase).hostname,
-    ])
-    if (rejected) {
-      await sendWebResponse(response, rejected)
+    const result = validateHostHeader(host, allowedMcpHostnames(publicBase))
+    if (!result.ok) {
+      await sendWebResponse(
+        response,
+        Response.json(
+          { jsonrpc: '2.0', error: { code: -32000, message: result.message }, id: null },
+          { status: 403, headers: { 'Content-Type': 'application/json' } },
+        ),
+      )
       return
     }
   }

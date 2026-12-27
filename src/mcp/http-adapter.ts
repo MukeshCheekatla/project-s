@@ -1,4 +1,4 @@
-import { createMcpHandler, hostHeaderValidationResponse } from '@modelcontextprotocol/server'
+import { createMcpHandler, validateHostHeader } from '@modelcontextprotocol/server'
 import type { AuthInfo, McpServer } from '@modelcontextprotocol/server'
 import { createRateLimiter, handlePublicRequest, type RateLimiter } from '@/api/public'
 import { clientIpFromHeaders } from '@/lib/rate-limit'
@@ -92,6 +92,19 @@ function textResponse(text: string, method?: string): Response {
 
 /** Shared trusted client-IP extraction (@/lib/rate-limit); re-exported for existing route imports. */
 export { clientIpFromHeaders }
+
+/**
+ * Hostnames allowed by the DNS-rebinding guard for a configured public base.
+ * Loopback spellings are equivalent (localhost / 127.0.0.1 / [::1]) — MCP
+ * clients and local dev servers mix them freely (e.g. base ...:3002 on
+ * localhost, requests arriving on 127.0.0.1:<port>).
+ */
+export function allowedMcpHostnames(publicBase: string): string[] {
+  const hostname = new URL(publicBase).hostname
+  return ['localhost', '127.0.0.1', '[::1]'].includes(hostname)
+    ? ['localhost', '127.0.0.1', '[::1]']
+    : [hostname]
+}
 
 export function protectedResourceMetadataUrl(): string | null {
   const base = process.env.MCP_PUBLIC_BASE_URL?.replace(/\/+$/, '')
@@ -303,8 +316,18 @@ export function createMcpHttpHandler(deps: McpHttpDeps = {}): (request: Request)
       // MCP_PUBLIC_BASE_URL is set; local dev binds stay permissive).
       const publicBase = process.env.MCP_PUBLIC_BASE_URL?.replace(/\/+$/, '')
       if (publicBase) {
-        const rejected = hostHeaderValidationResponse(request, [new URL(publicBase).hostname])
-        if (rejected) return respond(rejected)
+        // Real HTTP requests carry a Host header; in-process Request objects
+        // (tests, some runtimes) may not, so fall back to the URL host.
+        const hostValue = request.headers.get('host') ?? new URL(request.url).host
+        const result = validateHostHeader(hostValue, allowedMcpHostnames(publicBase))
+        if (!result.ok) {
+          return respond(
+            Response.json(
+              { jsonrpc: '2.0', error: { code: -32000, message: result.message }, id: null },
+              { status: 403, headers: { 'Content-Type': 'application/json' } },
+            ),
+          )
+        }
       }
 
       // The body was buffered above for the size cap; replay it into a fresh

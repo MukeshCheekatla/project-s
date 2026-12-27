@@ -4,7 +4,7 @@ import { and, eq } from 'drizzle-orm'
 import { db } from '@/db'
 import { team, teamDomain, teamJoinRequest, teamMember, user } from '@/db/schema'
 
-import { assertCompanyEmail, companyNameFromDomain, normalizeEmail } from './company-email'
+import { assertCompanyEmail, companyNameFromDomain, normalizeEmail, skipEmailVerification } from './company-email'
 
 /** One message for both the pre-check and the lost-race path: no account-state oracle. */
 export const EXISTING_WORKSPACE_MESSAGE =
@@ -255,10 +255,13 @@ export async function ensureFirstCompanyMembership(userInput: {
  *   an unverified squatter never verifies.
  * - Profile incomplete, owner exists: no-op (the invite path remains).
  */
-export async function joinExistingCompanyOnEmailVerified(userInput: {
-  id: string
-  email: string
-}): Promise<{
+export async function joinExistingCompanyOnEmailVerified(
+  userInput: {
+    id: string
+    email: string
+  },
+  opts: { allowUnverified?: boolean } = {},
+): Promise<{
   teamId: string
   domain: string
   name: string
@@ -271,7 +274,7 @@ export async function joinExistingCompanyOnEmailVerified(userInput: {
     .from(user)
     .where(eq(user.id, userInput.id))
     .limit(1)
-  if (!account?.emailVerified) return null
+  if (!account?.emailVerified && !opts.allowUnverified) return null
 
   const teamId = await resolveTeamIdForEmailDomain(domain)
   if (!teamId) return null
@@ -316,8 +319,15 @@ export async function reconcileVerifiedCompanyMembership(userId: string): Promis
       .from(user)
       .where(eq(user.id, userId))
       .limit(1)
-    if (!account?.emailVerified) return false
-    const joined = await joinExistingCompanyOnEmailVerified({ id: userId, email: account.email })
+    // Testing mode (PROJECTS_SKIP_EMAIL_VERIFICATION): accounts created
+    // before the flip are unverified + membership-less; treat them as
+    // verified so plain email+password login lands them in the company.
+    const allowUnverified = skipEmailVerification()
+    if (!account?.emailVerified && !allowUnverified) return false
+    const joined = await joinExistingCompanyOnEmailVerified(
+      { id: userId, email: account.email },
+      { allowUnverified },
+    )
     return joined !== null
   } catch {
     return false

@@ -10,6 +10,20 @@ const FREE_EMAIL_DOMAINS = new Set([
   'zoho.com', 'rediffmail.com', '163.com', 'qq.com',
 ])
 
+/**
+ * Testing escape hatch: when PROJECTS_SKIP_EMAIL_VERIFICATION=1, signup is
+ * not gated on clicking a verification link — company membership lands
+ * immediately and login is plain email+password. The company-email rule
+ * above still applies. Off by default; enable only where mail delivery is
+ * not yet trustworthy for testers (see wrangler.jsonc vars / docs).
+ */
+export function skipEmailVerification(
+  envValue: string | undefined = process.env.PROJECTS_SKIP_EMAIL_VERIFICATION,
+): boolean {
+  const value = envValue?.trim().toLowerCase()
+  return value === '1' || value === 'true' || value === 'yes'
+}
+
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase()
 }

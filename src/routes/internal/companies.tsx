@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router"
 
 import { Button } from "@/components/wrappers/button"
-import { listCompaniesFn } from "@/features/internal-ops"
+import { listCompaniesFn } from "@/features/internal-ops/server"
 
 export const Route = createFileRoute("/internal/companies")({
   loader: async () => listCompaniesFn({ data: {} }),

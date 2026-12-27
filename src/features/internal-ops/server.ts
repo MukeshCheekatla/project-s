@@ -1,10 +1,12 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
-import { ensureOperator } from '../owner-console/access'
-
-/** Every handler below is operator-only: verify the session before touching data. */
+/** Every handler below is operator-only: verify the session before touching data.
+ * Dynamic import so the operator server function (and its auth/db graph) stays
+ * out of the client bundle — a static import here leaks pg/dotenv into the
+ * browser and kills hydration. */
 async function requireOperator() {
+  const { ensureOperator } = await import('../owner-console/server')
   await ensureOperator({ data: {} })
 }
 

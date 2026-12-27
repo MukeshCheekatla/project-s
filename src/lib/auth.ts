@@ -11,6 +11,7 @@ import {
   ensureFirstCompanyMembership,
   getCompanyProfileForUser,
   joinExistingCompanyOnEmailVerified,
+  skipEmailVerification,
 } from '@/features/tenancy/server'
 import { sendEmail } from '@/lib/email'
 import { passwordError } from '@/contracts/password'
@@ -133,7 +134,10 @@ export const auth = betterAuth({
     // pending signup at a completed-profile company (joinExisting... re-runs
     // every check). Invite-created accounts are inserted server-side with
     // emailVerified=true and never pass through this endpoint.
-    sendOnSignUp: true,
+    // Testing mode: no verification mail/link at all — signup + login are
+    // plain email+password (membership lands immediately, see the
+    // user.create.after hook below). Company-email rule still applies.
+    sendOnSignUp: !skipEmailVerification(),
     sendVerificationEmail: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
@@ -180,7 +184,9 @@ export const auth = betterAuth({
           await ensureFirstCompanyMembership({
             id: user.id,
             email: user.email,
-            emailVerified: user.emailVerified,
+            // Testing mode: treat the mailbox as verified so the owner/member
+            // membership is created now instead of after a verification click.
+            emailVerified: skipEmailVerification() ? true : user.emailVerified,
           })
         },
       },

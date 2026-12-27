@@ -28,6 +28,10 @@
     "BETTER_AUTH_URL": "https://projects.mailchecker.workers.dev",
     "MCP_PUBLIC_BASE_URL": "https://projects.mailchecker.workers.dev",
     "PROJECTS_PUBLIC_EDGE_SEARCH": "0",
+    // Testing: no email-verification link gate — signup/login are plain
+    // email+password (company-email rule still applies). Remove once
+    // transactional mail reliably reaches tester inboxes.
+    "PROJECTS_SKIP_EMAIL_VERIFICATION": "1",
     "EMAIL_FROM": "Project S <no-reply@staffing.fresherflow.in>",
     "MAIL_PROVIDER": "cloudflare"
   },

@@ -1,4 +1,5 @@
 /** Server-only entry point: module operations for adapters (MCP, lib). */
+export { skipEmailVerification } from './company-email'
 export {
   EXISTING_WORKSPACE_MESSAGE,
   assertCompanySignupAllowed,
